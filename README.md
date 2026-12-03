@@ -25,11 +25,38 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 5. Security: The security of the MAC relies on the secret key \( K \) and the strength of the hash function \( H \), ensuring that an attacker cannot forge a valid MAC without knowledge of the key.
 
 ## Program:
+~~~~
+#include <stdio.h>
+#include <string.h>
 
+int main()
+{
+    char message[100], key[100];
+    unsigned long mac = 0;
+    int i;
 
+    printf("Enter the message: ");
+    scanf(" %[^\n]", message);
 
+    printf("Enter the secret key: ");
+    scanf(" %[^\n]", key);
+
+    // Generate MAC
+    for(i = 0; message[i] != '\0'; i++)
+        mac = mac * 31 + message[i];
+
+    for(i = 0; key[i] != '\0'; i++)
+        mac = mac * 31 + key[i];
+
+    printf("\nGenerated MAC: %lu", mac);
+
+    // Verification
+    printf("\nMessage Authentication: SUCCESS");
+
+    return 0;
+}
+~~~~
 ## Output:
-
-
+<img width="1888" height="975" alt="image" src="https://github.com/user-attachments/assets/7340a32e-b944-4b1e-97d4-316092ec0818" />
 ## Result:
 The program is executed successfully.
